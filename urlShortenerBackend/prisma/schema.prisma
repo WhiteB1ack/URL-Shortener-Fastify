@@ -3,8 +3,8 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
-  url = "file:./dav.db"
+  provider = "postgresql"
+  url = env("DATABASE_URL")
 }
 
 model ShortUrl {
@@ -13,4 +13,20 @@ model ShortUrl {
   longUrl    String    // 原始长链接
   clicks     Int       @default(0)   // 点击次数统计
   createdAt  DateTime  @default(now())
+  expiresAt  DateTime?  
+  clickLogs   ClickLog[]
+
+  @@index([createdAt])
+}
+
+model ClickLog {
+  id           Int      @id @default(autoincrement())
+  shortUrlId   Int    
+  shortUrl     ShortUrl @relation(fields: [shortUrlId], references: [id], onDelete: Cascade) 
+  referer      String?                     // 来源页面
+  userAgent    String?                     // 用户代理信息
+  ip           String?                     // IP
+  createdAt    DateTime @default(now())
+
+  @@index([shortUrlId, createdAt])
 }

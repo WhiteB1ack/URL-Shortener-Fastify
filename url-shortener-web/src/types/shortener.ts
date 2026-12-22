@@ -15,13 +15,16 @@ export interface CreateShortUrlResponse {
   shortUrl: string
 }
 
+export interface CreateClickLogItem {
+  referer: string,
+  userAgent: string,
+  ip: string,
+  createdAt: string
+}
+
 export interface CreateUrlStatsResponse {
   code: string,
   longUrl: string,
   clicks: number,
-  createdAt: Date
-}
-
-export interface GetAllUrlStatsResponseSchema {
-  list: Array<CreateUrlStatsResponse>
+  createdAt: Date,
 }

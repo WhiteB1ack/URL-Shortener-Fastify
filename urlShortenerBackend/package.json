@@ -25,10 +25,15 @@
     "nanoid": "^6.0.2"
   },
   "devDependencies": {
-    "@prisma/prisma7": "^7.10.1",
     "@types/node": "^26.6.6",
     "prisma": "^6.19.3",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
+  },
+  "allowScripts": {
+    "@prisma/client@6.19.3": true,
+    "@prisma/engines@6.19.3": true,
+    "prisma@6.19.3": true,
+    "esbuild@0.28.2": true
   }
 }

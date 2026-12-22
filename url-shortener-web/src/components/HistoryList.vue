@@ -15,6 +15,16 @@ const handleCreateShorturl = async () => {
   }
 }
 
+function formatDate(date: Date | string | number): string {
+  const d = new Date(date);
+
+  if (isNaN(d.getTime())) return "";
+
+  const pad = (n: number) => String(n).padStart(2, "0");
+
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+}
+
 onMounted(() => {
   handleCreateShorturl();
 })
@@ -36,7 +46,7 @@ onMounted(() => {
         <td><a :href="`detail/${item.code}`">{{ item.code }}</a></td>
         <td>{{ item.longUrl }}</td>
         <td>{{ item.clicks }}</td>
-        <td>{{ item.createdAt }}</td>
+        <td>{{ formatDate(item.createdAt) }}</td>
         <td><a
           :href="`${backendBase}/${item.code}`" target="_blank" rel="noopener noreferrer">
           http://localhost:3000/{{ item.code }}
